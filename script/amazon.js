@@ -1,42 +1,10 @@
 // First we save the data
-// Generate the HTML
+// Generate the HTML ans display the html
 // Make it functional
 // Make it interactive
 
-
-
-  const products = [
-  {
-    name: "Black and Gray Athletic Cotton Socks",
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    price: 10.90,
-    rating: {
-      stars: 4.5,
-      count: 87
-    }
-  },
-
-  {
-    name: "Intermediate Size Basketball",
-    image: "images/products/intermediate-composite-basketball.jpg",
-    price: 20.95,
-    rating: {
-      stars: 4,
-      count: 127
-    }
-  },
-
-  {
-    name: "Adults Plain Cotton T-Shirt - 2 Pack",
-    image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
-    price: 7.99,
-    rating: {
-      stars: 5,
-      count: 56
-    }
-  }
-];    
-
+import { products } from "../data/products.js";
+//  syntax : import { variable}  from "filePath";  
 let html='';
 products.forEach((product) =>{
 
@@ -59,7 +27,7 @@ products.forEach((product) =>{
           </div>
 
           <div class="product-price">
-            $${product.price}
+            $${(product.priceCents/100).toFixed(2)}
           </div>
 
           <div class="product-quantity-container">
