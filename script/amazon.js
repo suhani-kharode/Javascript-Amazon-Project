@@ -4,7 +4,9 @@
 // Make it interactive
 
 import { products } from "../data/products.js";
+import {cartItems} from "../data/cart.js";
 //  syntax : import { variable}  from "filePath";  
+
 let html='';
 products.forEach((product) =>{
 
@@ -52,8 +54,10 @@ products.forEach((product) =>{
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary"
-          data-product-name="${product.name}"
+          <button class="add-to-cart-button button-primary js-add-to-cart"
+
+          data-product-id="${product.id}"
+        
           >
             Add to Cart
           </button>
@@ -62,13 +66,50 @@ products.forEach((product) =>{
 });
      
 
-let productHtml=document.querySelector(".js-products-grid").innerHTML = html;
+document.querySelector(".js-products-grid").innerHTML = html;
 
-let button = document.querySelectorAll(".add-to-cart-button");
-button.forEach( (button)=>{
-   button.addEventListener("click",()=>{
-     const productName = button.dataset.productName;
-     console.log(productName);
+
+//save the cart item data
+const buttons = document.querySelectorAll(".js-add-to-cart");
+
+buttons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const productId = button.dataset.productId;
+
+    let matchingItem;
+
+    cartItems.forEach((item) => {
+      if(item.productId === productId) {
+        matchingItem = item;
+      }
+    });
+
+    if (matchingItem) { //Check whether the item is exist in the cart or not and if yes then increase the quuantity by 1
+      matchingItem.quantity += 1;
+    } else {
+      cartItems.push({
+        productId,    // productId from cartItem and productId from data  , shortHand property used u.e. productId : productId
+        quantity: 1
+      });
+    }
+updateCartQuantity();  // make icon functional
+  });
+});+
+
+///make the cart icon functional
+
+function updateCartQuantity(){
+let cartQuantity = 0;
+cartItems.forEach((item)=> {
+cartQuantity += item.quantity;
 });
-});
+document.querySelector(".js-cart-quantity").innerHTML=cartQuantity;
+console.log(cartQuantity);
+};
+
+
+//dataset/ data attribute : allows u to save your data inside ur html elements as attributes
+//purpose of data attribute is that it lets us attach any information to the html elemets
+
+
 
