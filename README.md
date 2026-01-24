@@ -33,13 +33,17 @@ This project demonstrates core frontend fundamentals such as DOM manipulation, m
 ├── script/
 
 │ ├── amazon.js # Main app logic (render products, handle cart)
+
 │ └── cart.js # Cart data (exports cartItems array)
 
 ├── data/
+
 │ └── products.js # Sample product data
 
 ├── images/
+
 │ ├── products/ # Product images
+
 │ └── ratings/ # Rating star images
 
 ├── .git/ # Git metadata
