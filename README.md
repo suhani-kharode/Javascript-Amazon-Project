@@ -118,5 +118,3 @@ Frontend project structuring
 
 
 
-## 📁 Project Structure
-
