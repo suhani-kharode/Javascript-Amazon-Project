@@ -1,6 +1,6 @@
 # JavaScript Amazon Project 🛒
 
-A small demo **e-commerce frontend** inspired by Amazon, built using **plain HTML, CSS, and vanilla JavaScript (ES Modules)**.  
+A small demo **e-commerce frontend** inspired by Amazon, built using **plain HTML, CSS, and JavaScript (ES Modules)**.  
 This project demonstrates core frontend fundamentals such as DOM manipulation, modular JavaScript, and cart state management — **without any framework or build tools**.
 
 ---
